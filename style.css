@@ -47,39 +47,14 @@ h1{font-size:clamp(52px,8.4vw,104px);color:#fff1c4;text-shadow:0 3px 18px #0009}
 .cadre{--c:16px;padding:1px;background:var(--or);clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 var(--c))}
 .cadre>div{height:100%;padding:clamp(20px,3vw,40px);background:var(--ardoise);box-shadow:inset 0 0 0 4px var(--fond),inset 0 0 0 5px var(--filet);clip-path:inherit}
 
-/* races */
-.races{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:26px;align-items:stretch}
-.choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.choix button{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 14px;border:1px solid #333c47;background:var(--ardoise);color:var(--texte);font:500 18px Barlow,sans-serif;text-align:left;cursor:pointer}
-.choix button:hover{border-color:var(--filet);background:var(--clair)}
-.choix button[aria-pressed=true]{border-color:var(--or);background:var(--clair);color:var(--or2)}
-.choix svg{flex:none;width:28px;height:28px;fill:var(--t)}
-.races .cadre{min-height:462px}
-.fiche{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 30px;align-content:start}
-.fiche h3{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
-.fiche .grand{width:clamp(84px,13vw,168px);height:auto;fill:var(--t)}
-.fiche ul{grid-column:1/-1;margin:0;padding:0;list-style:none;display:grid;gap:7px}
-.fiche li{padding-left:26px;position:relative}
-.fiche li::before{content:"";position:absolute;left:4px;top:.55em;width:9px;height:9px;background:var(--or);transform:rotate(45deg)}
-.fiche li.moins{color:var(--doux)}
-.fiche li.moins::before{background:none;border:2px solid var(--braise);width:8px;height:8px}
-.coup{grid-column:1/-1;border-top:1px solid var(--filet);padding-top:18px}
-.coup b{color:var(--or2);font-weight:600}
-
-/* classes : une ligne chacune */
+/* appel : silhouettes et trois phrases */
+.appel{text-align:center}
+.peuples{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(18px,3vw,38px);margin:44px 0 52px}
+.peuples svg{width:clamp(38px,5.4vw,64px);height:auto;fill:var(--filet)}
+.appel ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 44px;margin:0;padding:0;list-style:none}
+.appel li p{margin:8px auto 0;color:var(--texte);max-width:34ch}
+.appel h3{font-size:24px}
 .sombre{background:#12161c}
-.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 44px;margin:0;padding:0;list-style:none}
-.classes li{display:flex;gap:18px;align-items:center;padding:16px 0;border-top:1px solid #333c47}
-.classes svg{flex:none;width:46px;height:46px;fill:var(--or)}
-.classes span{display:block;color:var(--doux)}
-
-/* monde */
-.monde{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,5vw,70px);align-items:center}
-.monde img{display:block;width:100%;height:auto}
-.monde .cadre>div{padding:9px}
-dl{margin:28px 0 0;display:grid;gap:20px}
-dt{font:700 20px Cinzel,serif;color:var(--or2)}
-dd{margin:2px 0 0;color:var(--texte)}
 
 /* rejoindre */
 .pas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin:0 0 34px;padding:0;list-style:none;counter-reset:n}
@@ -87,9 +62,9 @@ dd{margin:2px 0 0;color:var(--texte)}
 .pas h3::before{content:counter(n) ". "}
 .pas p{margin-top:6px;color:var(--texte)}
 
-/* questions et règlement */
-.deux{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,70px);align-items:start}
-.deux h2{margin-bottom:20px}
+/* questions */
+.aide h2{margin-bottom:24px}
+.aide>*{max-width:820px;margin-inline:auto}
 details{border-top:1px solid #333c47}
 details:last-of-type{border-bottom:1px solid #333c47}
 summary{cursor:pointer;padding:14px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -101,10 +76,8 @@ footer{border-top:1px solid var(--filet);background:#07090b;color:var(--doux);fo
 
 @media(max-width:860px){
  header nav a:not(.jouer){display:none}
- .races,.monde,.deux{grid-template-columns:minmax(0,1fr)}
- .pas{grid-template-columns:minmax(0,1fr)}
+ .appel ul,.pas{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:860px){.choix{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 @media(max-width:860px){
  .accueil{align-items:flex-end;padding-bottom:44px;height:calc(100svh - 58px);min-height:640px}
  .accueil>img{object-position:67% 50%}
